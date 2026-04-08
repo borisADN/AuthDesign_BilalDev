@@ -1,0 +1,162 @@
+import 'package:application/screens/forgot_password.dart';
+import 'package:application/screens/phone_screen.dart';
+import 'package:application/screens/register_screen.dart';
+import 'package:application/theme.dart';
+import 'package:application/widgets/input_field.dart';
+import 'package:application/widgets/primary_button.dart';
+import 'package:flutter/material.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  bool passwordVisible = false;
+
+  void togglePassword() {
+    setState(() {
+      passwordVisible = !passwordVisible;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset:
+          false, // Disable automatic resizing when the keyboard appears // This allows the layout to remain consistent and prevents overflow issues when the keyboard is shown.
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 48, 24, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Login to your \naccount",
+                    style: heading2.copyWith(color: textBlack),
+                  ),
+                  SizedBox(height: 20),
+                  Image.asset('assets/images/accent.png', width: 99, height: 4),
+                ],
+              ),
+
+              SizedBox(height: 48),
+
+              Form(
+                child: Column(
+                  children: [
+                    InputField(
+                      obscureText: false,
+                      hintText: 'Email',
+                      suffixIcon: SizedBox(),
+                      controller: emailController,
+                    ),
+                    SizedBox(height: 32),
+                    InputField(
+                      obscureText: !passwordVisible,
+                      hintText: 'Password',
+                      suffixIcon: IconButton(
+                        color: textGrey,
+                        splashRadius:
+                            1, // Reduce the splash radius for a more compact look
+                        icon: Icon(
+                          passwordVisible
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
+                        onPressed: togglePassword,
+                      ),
+                      controller: passwordController,
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 20),
+
+              Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ForgotPasswordScreen(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    "Forgot Password?",
+                    style: TextStyle(color: primaryBlue),
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 64),
+              CustomPrimaryButton(
+                buttonColor: primaryBlue,
+                textValue: 'Login',
+                textColor: Colors.white,
+                onPressed: () {},
+              ),
+
+              SizedBox(height: 24),
+
+              Center(
+                child: Text("OR", style: heading6.copyWith(color: textGrey)),
+              ),
+              const SizedBox(height: 24),
+              CustomPrimaryButton(
+                buttonColor: const Color(0xfffbfbfb),
+                textValue: 'Login With Phone',
+                textColor: Colors.black,
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const PhoneScreen(),
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 50),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an account? ",
+                    style: regular16pt.copyWith(color: textGrey),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const RegisterScreen(),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      "Register",
+                      style: regular16pt.copyWith(color: primaryBlue),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
